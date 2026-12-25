@@ -40,7 +40,11 @@ type fixedLag lag.Report
 
 func (f fixedLag) Report() lag.Report { return lag.Report(f) }
 
-const key = "system=k8sgpt-a/date=" + "2026-11-13/abc.json"
+// archiveDay is yesterday: the per-day table only shows the last 14 days, so a
+// fixed date would drop out of it.
+var archiveDay = time.Now().UTC().AddDate(0, 0, -1).Format("2006-01-02")
+
+var key = "system=k8sgpt-a/date=" + archiveDay + "/abc.json"
 
 func newUI(t *testing.T, withAnalysis bool) http.Handler {
 	t.Helper()
@@ -87,7 +91,7 @@ func TestPages(t *testing.T) {
 		"/?tab=uploads":         {`hx-get="/archive/ui/uploads" hx-trigger="load"`},
 		"/ui/status":            {"degraded", "k8sgpt", "13h0m0s", "Nothing uploaded since the start."},
 		"/ui/uploads":           {"k8sgpt-a", "flux", "2 objects"},
-		"/ui/objects":           {"key=system%3Dk8sgpt-a%2Fdate%3D2026-11-13%2Fabc.json"},
+		"/ui/objects":           {"key=system%3Dk8sgpt-a%2Fdate%3D" + archiveDay + "%2Fabc.json"},
 		"/ui/object?key=" + key: {"&#34;messageID&#34;: &#34;abc&#34;"},
 		"/ui/analyses":          {"analysis/date=2026-11-13/run.md", "run.json"},
 		"/ui/fragment/status":   {"hr-kpi", "13h0m0s", `href="/archive/"`},
