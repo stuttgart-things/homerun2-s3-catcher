@@ -6,14 +6,14 @@ package main
 
 import (
 	"context"
-	"dagger/dagger/internal/dagger"
+	"dagger/homerun2-s3-catcher/internal/dagger"
 	"fmt"
 )
 
-type Dagger struct{}
+type Homerun2S3Catcher struct{}
 
 // Lint runs golangci-lint on the source code
-func (m *Dagger) Lint(
+func (m *Homerun2S3Catcher) Lint(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -26,7 +26,7 @@ func (m *Dagger) Lint(
 }
 
 // Build compiles the Go binary
-func (m *Dagger) Build(
+func (m *Homerun2S3Catcher) Build(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -56,7 +56,7 @@ func (m *Dagger) Build(
 }
 
 // BuildImage builds a container image using ko and optionally pushes it
-func (m *Dagger) BuildImage(
+func (m *Homerun2S3Catcher) BuildImage(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -73,7 +73,7 @@ func (m *Dagger) BuildImage(
 }
 
 // ScanImage scans a container image for vulnerabilities using Trivy
-func (m *Dagger) ScanImage(
+func (m *Homerun2S3Catcher) ScanImage(
 	ctx context.Context,
 	imageRef string,
 	// +optional
@@ -89,7 +89,7 @@ func (m *Dagger) ScanImage(
 // against Redis Stack and an S3 compatible store (RustFS): a pitched message
 // with a payload must be archived, a stream entry whose document is gone must
 // be acknowledged as missing.
-func (m *Dagger) BuildAndTestBinary(
+func (m *Homerun2S3Catcher) BuildAndTestBinary(
 	ctx context.Context,
 	source *dagger.Directory,
 	// +optional
