@@ -42,4 +42,4 @@ repos:
         entry: detect-secrets-hook
         language: python
         files: .*
-        args: ["--exclude-files", "dagger.json"]
+        args: ["--exclude-files", "dagger.lock"]

@@ -11,7 +11,7 @@ homerun2-s3-catcher — Go microservice that consumes homerun2 messages from Red
 - **Library**: `homerun-library/v4` (startup wait, logging)
 - **S3**: `minio-go/v7`
 - **Build**: ko (`.ko.yaml`), no Dockerfile
-- **CI**: Dagger modules (`dagger/main.go`), Taskfile
+- **CI**: Dagger modules (`.dagger/homerun2-s3-catcher/main.go`), Taskfile
 - **Deploy**: KCL manifests (`kcl/`), kustomize OCI, semantic-release
 
 ## Architecture
